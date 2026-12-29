@@ -100,9 +100,9 @@ const step=d=>two?turn(cur+d):go(page+d);
 let pick=null;
 function fit(){
  const m=document.querySelector('main'),W=m.clientWidth,H=m.clientHeight;if(!W||!H)return;
- const was=page;two=pick??(W>H*1.02&&W>=620);
+ const was=page;two=pick??true;
  book.hidden=!two;roll.hidden=two;$('mode').setAttribute('aria-label',two?'한 쪽씩 보기':'펼쳐 보기');
- if(two){const h=Math.min(H-28,(W-40)/2*297/210),w=h*210/297*2;book.classList.add('cut');Object.assign(book.style,{width:w+'px',height:h+'px',marginTop:-h/2+'px'});settle();cur=was>>1;page=was;rest();void book.offsetWidth;book.classList.remove('cut')}
+ if(two){const h=Math.min(H-28,(W-(W<620?12:40))/2*297/210),w=h*210/297*2;book.classList.add('cut');Object.assign(book.style,{width:w+'px',height:h+'px',marginTop:-h/2+'px'});settle();cur=was>>1;page=was;rest();void book.offsetWidth;book.classList.remove('cut')}
  else{const h=Math.min(H-20,(W-20)*297/210);cells.forEach(c=>Object.assign(c.firstChild.style,{height:h+'px',width:h*210/297+'px'}));go(was,false)}
  label();
 }
