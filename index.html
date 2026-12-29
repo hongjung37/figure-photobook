@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>2026 피규어 포토북</title>
+<meta name="description" content="책장을 넘기며 보는 2026년 피규어 사진집, 66쪽.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:title" content="2026 피규어 포토북"><meta property="og:description" content="책장을 넘기며 보는 피규어 사진집, 66쪽"><meta property="og:url" content="https://hongjung37.github.io/figure-photobook/"><meta property="og:image" content="https://hongjung37.github.io/figure-photobook/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ddd5dc,#211e24);--ink:light-dark(#2b2a33,#f1edf0);--soft:light-dark(#fff8,#fff1);--key:light-dark(#3f5f8a,#a9c3ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{flex:1;min-height:0;position:relative}
+#book{position:absolute;left:50%;top:50%;perspective:2600px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;transition:margin-left .7s ease}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.3,1)}
+.drag .leaf,.cut .leaf,.cut#book{transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden;box-shadow:0 3px 14px #0003}
+.back{transform:rotateY(180deg)}
+.face img,#roll img{display:block;width:100%;height:100%;-webkit-user-drag:none;pointer-events:none}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003,#0000 7%)}
+.back::after{background:linear-gradient(270deg,#0003,#0000 7%)}
+#roll{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#roll::-webkit-scrollbar{display:none}
+#roll>div{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:10px}
+#roll span{display:block;background:#fff;box-shadow:0 3px 14px #0003}
+nav{flex:none;padding:6px max(16px,env(safe-area-inset-left,0px)) 10px;max-width:980px;width:100%;margin:auto}
+.row{display:flex;align-items:center;gap:8px}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:8px;min-width:44px;min-height:44px;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--soft)}button:disabled{opacity:.3;cursor:default}
+:focus-visible{outline:2px solid var(--key);outline-offset:1px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+#pos{flex:1;accent-color:var(--key);height:44px;margin:0}
+output{min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+#months{display:flex;overflow-x:auto;scrollbar-width:none}#months button{flex:1 0 auto;padding:0 6px;font-size:15px}
+#months [aria-current=true]{color:var(--key);font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#all{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:12px 16px 24px;background:var(--bg);color:inherit;overflow:auto}
+#all header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-12px;background:var(--bg);z-index:1}#all h2{font-size:20px;margin:0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+#grid button{padding:0;height:auto;font-size:14px}#grid img{width:100%;aspect-ratio:210/297;display:block;box-shadow:0 1px 5px #0003;margin-bottom:4px;background:#fff}
+[hidden]{display:none!important}
+@media(max-width:560px){output{min-width:58px}#full{display:none}}
+@media(prefers-reduced-motion:reduce){.leaf,#book{transition:none}}
+</style></head><body>
+<h1>2026 피규어 포토북</h1>
+<main><div id="book" hidden></div><div id="roll" hidden tabindex="0" aria-label="책 쪽"></div></main>
+<nav aria-label="책 넘기기"><div class="row">
+<button id="prev" aria-label="앞 쪽"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<input id="pos" type="range" min="1" max="66" value="1" aria-label="쪽"><output id="num" for="pos"></output>
+<button id="next" aria-label="다음 쪽"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="mode" aria-label="한 쪽씩 보기"><svg viewBox="0 0 24 24"><path d="M12 5v15M12 5C9 3.500 6 3.500 3 4v15c3-.5 6-.5 9 1 3-1.500 6-1.500 9-1V4c-3-.5-6-.5-9 1z"/></svg></button>
+<button id="grd" aria-label="모아보기"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+<button id="full" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div><div id="months"></div></nav>
+<dialog id="all" aria-labelledby="allh"><header><h2 id="allh">모아보기</h2><button id="shut">닫기</button></header><div id="grid"></div></dialog>
+<script>{
+const BOOKS={
+char:{dir:'pages',key:'photobook2026-char',alt:["2026 캐릭터로 보는 피규어", "캐릭터 일레이나 4쪽 치노 14쪽 신쿠 26쪽 하츠네 미쿠 34쪽 히카리 44쪽 크리스 46쪽 키쿠리와 니나 48쪽 우마루와 초텐짱 50쪽 앨리스 54쪽 한 장면씩 56쪽 2", "일레이나 1.5 59mm f/6.3", "일레이나 올해 117컷을 찍었다. 넨도로이드 돌은 기차역과 벚나무, 연못에 데려갔고, 스케일 피규어는 풀밭에 세웠다. 일레이나 10.23 4", "일레이나 4.7 40mm f/6.3", "일레이나 7.30 56mm f/6.3 6", "일레이나 7.30 51mm f/3.2", "일레이나 2.4 31mm f/5.6 8", "일레이나 4.4 70mm f/5.6", "일레이나 10.6 50mm f/8 10", "일레이나 10.6 50mm f/4", "일레이나 10.23 50mm f/2.8 12", "일레이나 10.23 50mm f/2.8", "치노 426컷으로 올해 가장 많이 찍었다. 냇가와 숲, 도쿄 여행까지 따라다녔다. 치노 7.29 46mm f/5.6 치노 7.29 56mm f/7.1 14", "치노 7.29 66mm f/5", "치노 9.26 50mm f/4.5 16", "치노 9.26 50mm f/5", "치노 8.19 38mm f/4 18", "치노 8.18 27mm f/5", "치노 2.12 40mm f/4 20", "치노 2.12 46mm f/4", "치노 11.20 22", "치노 11.20", "치노 8.3 58mm f/7.1 24", "코코아, 치노 8.3 70mm f/8", "신쿠 올해 144컷. 1월 4일에는 찻잔을 들고 카페에 갔고, 5월 28일에는 가방에 꽃을 채우고 눕혔다. 신쿠 1.4 70mm f/6.3 신쿠 1.4 70mm f/3.2 26", "신쿠 3.21 49mm f/2.8", "신쿠 9.28 50mm f/5.6 28", "신쿠 5.28 70mm f/8", "신쿠 9.29 70mm f/4 30", "신쿠 9.29 65mm f/4", "신쿠 1.4 42mm f/5.6 32", "신쿠 5.28 61mm f/2.8", "하츠네 미쿠 올해 279컷. 해파리와 아기 염소, 그리고 해마다 옷을 갈아입는 유키미쿠. 해파리 미쿠 9.8 57mm f/7.1 34", "해파리 미쿠 9.8 70mm f/7.1", "유키미쿠 2012 10.14 36", "유키미쿠 2012 10.14", "아기 염소 미쿠 8.23 50mm f/6.3 38", "10주년 미쿠 9.7 50mm f/8", "유키미쿠 2014 12.2 40", "유키미쿠 2014 12.2", "유키미쿠 2016 12.28 50mm f/4 42", "유키미쿠 2016 12.28 50mm f/4", "히카리 11월 26일, 산타 모자를 쓰고 트리 앞 선물 상자에 앉았다. 히카리 11.26 57mm f/4 히카리 11.26 200mm f/5.6 44", "히카리 11.26 176mm f/5.6", "크리스 톱니바퀴 앞에 선 크리스. 넨도로이드는 오카베와 나란히 세웠다. 크리스, 오카베 7.24 61mm f/7.1 46", "크리스 7.22 70mm f/7.1", "키쿠리와 니나 둘 다 공연장 불빛 앞에 세웠다. 키쿠리 7.24 70mm f/7.1 48", "니나 7.23 62mm f/4", "우마루와 초텐짱 미니어처 주방을 하루 차이로 나눠 썼다. 우마루 6.1 70mm f/7.1 우마루 6.1 58mm f/7.1 50", "우마루 6.1 63mm f/7.1", "초텐짱 5.31 64mm f/7.1 52", "초텐짱 5.31 66mm f/11", "앨리스 5월 31일에는 주방 식탁에 앉았고, 7월 17일에는 그네에 탔다. 앨리스 5.31 60mm f/7.1 54", "앨리스 7.17 62mm f/6.3", "한 장면씩 치사토, 메구밍, 루이즈, 엘, 마도카, 베아트리스, 시마카제, 록시. 치사토 9.30 70mm f/8 56", "메구밍 8.7 50mm f/5", "루이즈 10.7 50mm f/5.6 58", "루이즈 10.11", "마도카 11.12 60", "엘 10.13", "베아트리스 8.5 50mm f/7.1 62", "베아트리스 8.5 50mm f/5.6", "시마카제 6.26 70mm f/2.8 64", "록시 7.18 40mm f/3.5", "2026"],marks:[['표지',1],['일레이나',4],['치노',14],['신쿠',26],['미쿠',34],['히카리',44],['크리스',46],['키쿠리·니나',48],['우마루',50],['앨리스',54],['그 밖에',56]]},
+};
+let kind='char',B,N,L,leaves=[],cells=[];
+const $=i=>document.getElementById(i),src=p=>`${B.dir}/${String(p).padStart(2,'0')}.webp`;
+const book=$('book'),roll=$('roll');let page=1,cur=0,two=false,want=null,busy=0,done=null;
+const mk=p=>{const i=new Image;i.alt=B.alt[p-1]||p+'쪽';i.dataset.p=p;i.draggable=false;return i};
+const load=i=>{if(!i.src)i.src=src(+i.dataset.p)};
+function open(k){settle();kind=k;B=BOOKS[k];N=B.alt.length;L=N/2;page=1;cur=0;want=null;book.replaceChildren();roll.replaceChildren();$('grid').replaceChildren();$('pos').max=N;
+leaves=[...Array(L)].map((_,i)=>{const d=document.createElement('div');d.className='leaf';for(const b of[0,1]){const f=document.createElement('div');f.className='face'+(b?' back':'');f.append(mk(i*2+1+b));d.append(f)}book.append(d);return d});
+cells=[...Array(N)].map((_,i)=>{const d=document.createElement('div'),s=document.createElement('span');s.append(mk(i+1));d.append(s);roll.append(d);return d});
+$('months').innerHTML=B.marks.map(([t,p])=>`<button data-p="${p}">${t}</button>`).join('');
+try{page=Math.max(1,Math.min(N,+localStorage.getItem(B.key)||1));}catch{}
+fit()}
+const left=()=>cur?cur*2:1;
+function label(){
+ $('num').textContent=two?(cur&&cur<L?`${cur*2}–${cur*2+1}쪽`:`${left()}쪽`):`${page}쪽`;$('pos').value=page;
+ $('prev').disabled=two?!cur:page<2;$('next').disabled=two?cur==L:page==N;
+ let on=1;for(const[,p]of B.marks)if((two?left()+(cur<L&&cur?1:0):page)>=p)on=p;
+ for(const b of $('months').children){const y=+b.dataset.p==on;if(y&&b.getAttribute('aria-current')!='true'){const m=$('months');m.scrollTo({left:b.offsetLeft-m.offsetLeft-m.clientWidth/2+b.offsetWidth/2})}b.setAttribute('aria-current',y)}
+ try{localStorage.setItem(B.key,page)}catch{}
+}
+function rest(){
+ leaves.forEach((d,i)=>{const f=i<cur;d.style.transform=`rotateY(${f?-180:0}deg)`;d.style.zIndex=f?i+1:L-i;d.style.visibility=i>=cur-2&&i<=cur+1?'visible':'hidden';if(i>=cur-2&&i<=cur+2)d.querySelectorAll('img').forEach(load)});
+ const w=book.offsetWidth;book.style.marginLeft=(cur==0?-w*.75:cur==L?-w*.25:-w/2)+'px';
+}
+function settle(){clearTimeout(busy);busy=0;const f=done;done=null;if(f)f()}
+function turn(to){ // 한 장
+ settle();if(to<0||to>L||to==cur)return rest();
+ const leaf=leaves[Math.min(to,cur)];leaf.style.visibility='visible';
+ cur=to;page=left();const z=60;
+ leaves.forEach((d,i)=>{d.style.visibility=i>=cur-2&&i<=cur+1||d==leaf?'visible':'hidden';if(i>=cur-2&&i<=cur+2)d.querySelectorAll('img').forEach(load)});
+ leaf.style.zIndex=z;void leaf.offsetWidth;leaf.style.transform=`rotateY(${Math.min(to,cur)==to&&leaves.indexOf(leaf)>=to?0:-180}deg)`;
+ const w=book.offsetWidth;book.style.marginLeft=(cur==0?-w*.75:cur==L?-w*.25:-w/2)+'px';
+ done=rest;busy=setTimeout(settle,matchMedia('(prefers-reduced-motion:reduce)').matches?0:720);label();
+}
+function go(p,smooth=true){
+ p=Math.max(1,Math.min(N,p));
+ if(two){const to=p>>1;settle();if(Math.abs(to-cur)>1){book.classList.add('cut');cur=to+(to>cur?-1:1);rest();void book.offsetWidth;book.classList.remove('cut')}if(to!=cur)turn(to);else{page=left();label()}}
+ else{page=p;near();want=p;roll.scrollTo({left:(p-1)*roll.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'});label()}
+}
+const near=()=>{for(let i=page-3;i<=page+2;i++)if(cells[i])load(cells[i].querySelector('img'))};
+const step=d=>two?turn(cur+d):go(page+d);
+let pick=null;
+function fit(){
+ const m=document.querySelector('main'),W=m.clientWidth,H=m.clientHeight;if(!W||!H)return;
+ const was=page;two=pick??(W>H*1.02&&W>=620);
+ book.hidden=!two;roll.hidden=two;$('mode').setAttribute('aria-label',two?'한 쪽씩 보기':'펼쳐 보기');
+ if(two){const h=Math.min(H-28,(W-40)/2*297/210),w=h*210/297*2;book.classList.add('cut');Object.assign(book.style,{width:w+'px',height:h+'px',marginTop:-h/2+'px'});settle();cur=was>>1;page=was;rest();void book.offsetWidth;book.classList.remove('cut')}
+ else{const h=Math.min(H-20,(W-20)*297/210);cells.forEach(c=>Object.assign(c.firstChild.style,{height:h+'px',width:h*210/297+'px'}));go(was,false)}
+ label();
+}
+roll.addEventListener('scroll',()=>{if(two)return;const p=Math.round(roll.scrollLeft/roll.clientWidth)+1;if(want){if(p==want)want=null;return}if(p!=page&&p>=1&&p<=N){page=p;near();label()}},{passive:true});
+for(const e of['pointerdown','wheel','touchstart'])roll.addEventListener(e,()=>want=null,{passive:true});
+let g=null;
+book.addEventListener('pointerdown',e=>{if(e.button)return;settle();g={x:e.clientX,d:0};book.setPointerCapture(e.pointerId)});
+book.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x;if(!g.d){if(Math.abs(dx)<8)return;g.d=dx<0?1:-1;const i=g.d>0?cur:cur-1;if(!leaves[i]){g=null;return}g.l=leaves[i];g.l.style.zIndex=60;g.l.style.visibility='visible';book.classList.add('drag')}
+ g.k=Math.max(0,Math.min(1,(g.d>0?-dx:dx)/(book.offsetWidth*.8)));g.l.style.transform=`rotateY(${g.d>0?-180*g.k:-180+180*g.k}deg)`});
+const up=e=>{if(!g)return;const s=g;g=null;book.classList.remove('drag');if(!s.d){const r=book.getBoundingClientRect();if(e.type=='pointerup')step(cur==0?1:cur==L?-1:e.clientX>r.left+r.width/2?1:-1)}else if(s.k>.18&&e.type=='pointerup')turn(cur+s.d);else{void s.l.offsetWidth;s.l.style.transform=`rotateY(${s.d>0?0:-180}deg)`;done=rest;busy=setTimeout(settle,720)}};
+book.addEventListener('pointerup',up);book.addEventListener('pointercancel',up);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('pos').oninput=e=>go(+e.target.value,false);
+$('months').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.p,false)};
+$('mode').onclick=()=>{pick=!two;fit()};
+addEventListener('keydown',e=>{if($('all').open||e.target.id=='pos'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(k=='ArrowRight'||k=='PageDown')step(1);else if(k=='ArrowLeft'||k=='PageUp')step(-1);else if(k=='Home')go(1);else if(k=='End')go(N);else return;e.preventDefault()});
+$('grd').onclick=()=>{const G=$('grid');if(!G.children.length)for(let p=1;p<=N;p++){const b=document.createElement('button'),i=mk(p);i.alt='';i.loading='lazy';i.src=src(p);b.append(i,p+'쪽');b.onclick=()=>{$('all').close();go(p,false)};G.append(b)}$('all').showModal();G.children[page-1].focus()};
+$('shut').onclick=()=>$('all').close();
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>{$('full').hidden=true})};
+open('char');
+const ro=new ResizeObserver(fit);ro.observe(document.querySelector('main'));
+}</script></body></html>
